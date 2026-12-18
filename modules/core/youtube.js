@@ -111,7 +111,7 @@ var connect = exports.connect = async (channelUid, channelId) => {
             }
         }
 
-        console.log('[youtube.js] @' + channelUid + ' <' + username + '> ' + message);
+        console.log('[' + (new Date()).toISOString() + '][YouTube] @' + channelUid + ' <' + username + '> ' + message);
 
         // Add user
         if (!(userid in userList)) {

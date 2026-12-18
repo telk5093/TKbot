@@ -159,7 +159,7 @@ var connect = exports.connect = async (channelUid, channelId) => {
         let message = chat.message;
         let isMod = (chat.profile.userRoleCode === 'common_user' ? false : true);
 
-        console.log('[CHZZK] @' + channelUid + ' <' + username + '> ' + message);
+        console.log('[' + (new Date()).toISOString() + '][CHZZK] @' + channelUid + ' <' + username + '> ' + message);
 
         // Add user
         if (!(userid in userList)) {

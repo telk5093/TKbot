@@ -108,7 +108,7 @@ var connect = exports.connect = async (channelUid, channelId) => {
         let isMod = !(String(user['badges-raw']).indexOf('broadcaster/1') < 0 && String(user['badges-raw']).indexOf('moderator/1') < 0);
         let isStreamer = !!(String(user['badges-raw']).indexOf('broadcaster/1') > 0);
 
-        console.log('[Twitch] @' + channelUid + ' <' + username + '> ' + message);
+        console.log('[' + (new Date()).toISOString() + '][Twitch] @' + channelUid + ' <' + username + '> ' + message);
 
         // Add user
         if (!(userid in userList)) {

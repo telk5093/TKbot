@@ -114,7 +114,7 @@ var connect = exports.connect = async (channelUid, channelData) => {
                 let isMod = (data.profile.badges.id === 'MANAGER' ? true : false);   // Not sure
                 let isStreamer = (data.profile.badges.id === 'STREAMER' ? true : false);
 
-                console.log('[ci.me] @' + cimeConfigData.channelUid + ' <' + username + '> ' + message);
+                console.log('[' + (new Date()).toISOString() + '][ci.me] @' + cimeConfigData.channelUid + ' <' + username + '> ' + message);
 
                 // Add user
                 if (!(userid in userList)) {
