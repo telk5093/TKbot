@@ -53,7 +53,11 @@ var quit = exports.quit = (channelUid) => {
     if (chzzkClients[channelUid] && (typeof chzzkClients[channelUid].disconnect === 'function')) {
         console.log('[chzzk.js] Disconnectd from @%s', channelUid);
         if (chzzkClients[channelUid]) {
-            chzzkClients[channelUid].disconnect();
+            try {
+                chzzkClients[channelUid].disconnect();
+            } catch (error) {
+                console.error('[chzzk.js] Error disconnecting from @%s: %s', channelUid, error.message);
+            }
             delete chzzkClients[channelUid];
         }
     }
@@ -229,6 +233,7 @@ var connect = exports.connect = async (channelUid, channelId) => {
         await chzzkChat.connect();
     } catch (e) {
         console.log('[chzzk.js] Fail to connect to @%s', channelId);
+        console.error(e);
     }
 
     chzzkClients[channelUid] = chzzkChat;
